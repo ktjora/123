@@ -6,11 +6,11 @@ def login(message=""):
 
 
 def listing(data, token):
-    q, status = data.get("q",""), data.get("status","")
+    q, status = data.get("q","").strip(), data.get("status","")
     options = '<option value="">Все статусы</option>' + status_options(status)
     rows = db.listing(q, status)
     cells = "".join(f'<tr><td><a href="/detail?code={r["code"]}">{r["code"]}</a></td><td>{ui.e(r["name"])}</td><td>{ui.e(r["service"])}</td><td><span class="badge">{ui.e(r["status"])}</span></td></tr>' for r in rows)
-    table = '<div class="scroll"><table><thead><tr><th>Номер</th><th>Клиент</th><th>Услуга</th><th>Статус</th></tr></thead><tbody>'+cells+'</tbody></table></div>' if rows else '<p class="muted">Заявок не найдено.</p>'
+    table = '<div class="scroll"><table><thead><tr><th>Номер</th><th>Клиент</th><th>Услуга</th><th>Статус</th></tr></thead><tbody>'+cells+'</tbody></table></div>' if rows else '<p class="muted">Заявок не найдено. Измените условия поиска.</p><a class="button ghost" href="/staff">Сбросить фильтры</a>'
     return ui.page("Список заявок", f'<section class="panel"><form class="filters"><div><label for="q">Поиск по номеру или имени</label><input id="q" name="q" value="{ui.e(q)}"></div><div><label for="status">Статус</label><select id="status" name="status">{options}</select></div><button>Найти</button></form>{table}<form method="post" action="/logout"><input type="hidden" name="token" value="{token}"><button class="ghost">Выйти</button></form></section>')
 
 
