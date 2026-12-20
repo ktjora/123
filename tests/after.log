@@ -1,0 +1,94 @@
+test_01_catalog (test_system.SystemTest.test_01_catalog) ... Логин: demo; пароль: test-only-password
+127.0.0.1 - - [20/Dec/2026 17:37:07] "GET /services HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:37:07] "GET /service?id=2 HTTP/1.1" 200 -
+ok
+test_02_submit_track (test_system.SystemTest.test_02_submit_track) ... Логин: demo; пароль: test-only-password
+127.0.0.1 - - [20/Dec/2026 17:37:08] "POST /request HTTP/1.1" 303 -
+127.0.0.1 - - [20/Dec/2026 17:37:08] "GET /receipt?code=D4FA7813E873A4FA HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:37:08] "GET /track?code=D4FA7813E873A4FA HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:37:08] "GET /track?code=D4FA7813E873A4FA HTTP/1.1" 200 -
+ok
+test_03_validation (test_system.SystemTest.test_03_validation) ... Логин: demo; пароль: test-only-password
+127.0.0.1 - - [20/Dec/2026 17:37:09] "POST /request HTTP/1.1" 400 -
+127.0.0.1 - - [20/Dec/2026 17:37:09] "POST /request HTTP/1.1" 400 -
+127.0.0.1 - - [20/Dec/2026 17:37:09] "POST /request HTTP/1.1" 400 -
+127.0.0.1 - - [20/Dec/2026 17:37:09] "POST /request HTTP/1.1" 400 -
+127.0.0.1 - - [20/Dec/2026 17:37:09] "POST /request HTTP/1.1" 400 -
+ok
+test_04_unknown (test_system.SystemTest.test_04_unknown) ... Логин: demo; пароль: test-only-password
+127.0.0.1 - - [20/Dec/2026 17:37:09] "GET /track?code=WRONG HTTP/1.1" 200 -
+ok
+test_05_access (test_system.SystemTest.test_05_access) ... Логин: demo; пароль: test-only-password
+127.0.0.1 - - [20/Dec/2026 17:37:10] "POST /request HTTP/1.1" 303 -
+127.0.0.1 - - [20/Dec/2026 17:37:10] "GET /receipt?code=3CA399EF8B4CB8DD HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:37:10] "GET /detail?code=none HTTP/1.1" 303 -
+127.0.0.1 - - [20/Dec/2026 17:37:10] "GET /staff HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:37:10] "POST /change HTTP/1.1" 403 -
+127.0.0.1 - - [20/Dec/2026 17:37:10] "POST /login HTTP/1.1" 403 -
+127.0.0.1 - - [20/Dec/2026 17:37:10] "POST /login HTTP/1.1" 303 -
+127.0.0.1 - - [20/Dec/2026 17:37:10] "GET /staff HTTP/1.1" 200 -
+ok
+test_06_search (test_system.SystemTest.test_06_search) ... Логин: demo; пароль: test-only-password
+127.0.0.1 - - [20/Dec/2026 17:37:10] "POST /request HTTP/1.1" 303 -
+127.0.0.1 - - [20/Dec/2026 17:37:10] "GET /receipt?code=B21FBDE992DA9E4B HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:37:10] "POST /login HTTP/1.1" 303 -
+127.0.0.1 - - [20/Dec/2026 17:37:10] "GET /staff HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:37:10] "GET /staff?q=%D0%98%D0%B2%D0%B0%D0%BD HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:37:10] "GET /staff?q=zzz HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:37:10] "GET /staff?status=3 HTTP/1.1" 200 -
+ok
+test_07_status_logout (test_system.SystemTest.test_07_status_logout) ... Логин: demo; пароль: test-only-password
+127.0.0.1 - - [20/Dec/2026 17:37:11] "POST /request HTTP/1.1" 303 -
+127.0.0.1 - - [20/Dec/2026 17:37:11] "GET /receipt?code=275B3494C8A46595 HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:37:11] "POST /login HTTP/1.1" 303 -
+127.0.0.1 - - [20/Dec/2026 17:37:11] "GET /staff HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:37:11] "POST /change HTTP/1.1" 403 -
+127.0.0.1 - - [20/Dec/2026 17:37:11] "POST /change HTTP/1.1" 303 -
+127.0.0.1 - - [20/Dec/2026 17:37:11] "GET /detail?code=275B3494C8A46595 HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:37:11] "GET /track?code=275B3494C8A46595 HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:37:11] "POST /logout HTTP/1.1" 303 -
+127.0.0.1 - - [20/Dec/2026 17:37:11] "GET /staff HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:37:11] "GET /staff HTTP/1.1" 200 -
+ok
+test_08_persistence_and_escape (test_system.SystemTest.test_08_persistence_and_escape) ... Логин: demo; пароль: test-only-password
+127.0.0.1 - - [20/Dec/2026 17:37:12] "POST /request HTTP/1.1" 303 -
+127.0.0.1 - - [20/Dec/2026 17:37:12] "GET /receipt?code=A45B5983D9119F02 HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:37:12] "POST /login HTTP/1.1" 303 -
+127.0.0.1 - - [20/Dec/2026 17:37:12] "GET /staff HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:37:12] "GET /staff HTTP/1.1" 200 -
+ok
+test_09_literal_search (test_system.SystemTest.test_09_literal_search) ... Логин: demo; пароль: test-only-password
+127.0.0.1 - - [20/Dec/2026 17:37:12] "POST /request HTTP/1.1" 303 -
+127.0.0.1 - - [20/Dec/2026 17:37:12] "GET /receipt?code=0C62A487C49FD7EA HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:37:12] "POST /login HTTP/1.1" 303 -
+127.0.0.1 - - [20/Dec/2026 17:37:12] "GET /staff HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:37:12] "GET /staff?q=%25 HTTP/1.1" 200 -
+ok
+test_10_backup (test_system.SystemTest.test_10_backup) ... Логин: demo; пароль: test-only-password
+127.0.0.1 - - [20/Dec/2026 17:37:13] "POST /request HTTP/1.1" 303 -
+127.0.0.1 - - [20/Dec/2026 17:37:13] "GET /receipt?code=EA0C2D1AB394B84F HTTP/1.1" 200 -
+ok
+test_11_refresh_receipt (test_system.SystemTest.test_11_refresh_receipt) ... Логин: demo; пароль: test-only-password
+127.0.0.1 - - [20/Dec/2026 17:37:13] "POST /request HTTP/1.1" 303 -
+127.0.0.1 - - [20/Dec/2026 17:37:13] "GET /receipt?code=086E044AFEAAC1DB HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:37:13] "GET /receipt?code=086E044AFEAAC1DB HTTP/1.1" 200 -
+ok
+test_12_filter_reset (test_system.SystemTest.test_12_filter_reset) ... Логин: demo; пароль: test-only-password
+127.0.0.1 - - [20/Dec/2026 17:37:14] "POST /request HTTP/1.1" 303 -
+127.0.0.1 - - [20/Dec/2026 17:37:14] "GET /receipt?code=C9B2AE68E54DB4B8 HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:37:14] "POST /login HTTP/1.1" 303 -
+127.0.0.1 - - [20/Dec/2026 17:37:14] "GET /staff HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:37:14] "GET /staff?q=zzz HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:37:14] "GET /staff?q=+%D0%98%D0%B2%D0%B0%D0%BD+ HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:37:14] "GET /staff HTTP/1.1" 200 -
+ok
+test_13_volume (test_system.SystemTest.test_13_volume) ... Логин: demo; пароль: test-only-password
+127.0.0.1 - - [20/Dec/2026 17:37:14] "POST /login HTTP/1.1" 303 -
+127.0.0.1 - - [20/Dec/2026 17:37:14] "GET /staff HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:37:14] "GET /staff HTTP/1.1" 200 -
+ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 7.382s
+
+OK

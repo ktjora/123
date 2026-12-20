@@ -114,6 +114,30 @@ class SystemTest(unittest.TestCase):
         shutil.copy2(backup,db.DB)
         self.assertEqual(len(db.listing()),1)
 
+    def test_11_refresh_receipt(self):
+        _, body = self.create()
+        code = re.search(r"Номер: ([A-F0-9]+)",body)[1]
+        self.assertIn(code,self.call("/receipt?code="+code)[1])
+        self.assertEqual(len(db.listing()),1)
+
+    def test_12_filter_reset(self):
+        self.create()
+        self.login()
+        self.assertIn("Сбросить фильтры",self.call("/staff?q=zzz")[1])
+        self.assertIn("Иван",self.call("/staff?q="+urlencode({"q":" Иван "}).split("=")[1])[1])
+        self.assertIn("Иван",self.call("/staff")[1])
+
+    def test_13_volume(self):
+        import time
+        for i in range(20):
+            db.create_request("Клиент "+str(i),"9001234567",1,"Диагностика")
+        start = time.monotonic()
+        self.login()
+        status,body = self.call("/staff")
+        self.assertEqual(status,200)
+        self.assertIn("Клиент 19",body)
+        self.assertLess(time.monotonic()-start,2)
+
 
 if __name__ == "__main__":
     unittest.main()
