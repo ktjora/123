@@ -64,6 +64,8 @@ class Handler(BaseHTTPRequestHandler):
         token, employee = self.session()
         if self.path == "/request":
             code, body = public.submit(data)
+            if code == 303:
+                return self.redirect("/receipt?code="+body)
             return self.send_page(body, code)
         if self.path == "/login":
             emp = db.authenticate(data.get("login",""),data.get("password",""))
