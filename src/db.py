@@ -88,8 +88,9 @@ def find(code):
 
 
 def listing(q="", status=""):
+    q = q.replace("!", "!!").replace("%", "!%").replace("_", "!_")
     with connection() as con:
-        return con.execute(QUERY + """ WHERE (r.code LIKE ? OR c.name LIKE ?)
+        return con.execute(QUERY + """ WHERE (r.code LIKE ? ESCAPE '!' OR c.name LIKE ? ESCAPE '!')
                   AND (?='' OR r.status_id=?) ORDER BY r.id DESC""",
                            ("%"+q+"%", "%"+q+"%", status, status)).fetchall()
 
