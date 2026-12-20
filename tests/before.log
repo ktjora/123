@@ -1,0 +1,76 @@
+test_01_catalog (test_system.SystemTest.test_01_catalog) ... Логин: demo; пароль: test-only-password
+127.0.0.1 - - [20/Dec/2026 17:34:45] "GET /services HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:34:45] "GET /service?id=2 HTTP/1.1" 200 -
+ok
+test_02_submit_track (test_system.SystemTest.test_02_submit_track) ... Логин: demo; пароль: test-only-password
+127.0.0.1 - - [20/Dec/2026 17:34:45] "POST /request HTTP/1.1" 201 -
+127.0.0.1 - - [20/Dec/2026 17:34:45] "GET /track?code=AFA815E962FADDCC HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:34:45] "GET /track?code=AFA815E962FADDCC HTTP/1.1" 200 -
+ok
+test_03_validation (test_system.SystemTest.test_03_validation) ... Логин: demo; пароль: test-only-password
+127.0.0.1 - - [20/Dec/2026 17:34:46] "POST /request HTTP/1.1" 400 -
+127.0.0.1 - - [20/Dec/2026 17:34:46] "POST /request HTTP/1.1" 400 -
+127.0.0.1 - - [20/Dec/2026 17:34:46] "POST /request HTTP/1.1" 400 -
+127.0.0.1 - - [20/Dec/2026 17:34:46] "POST /request HTTP/1.1" 400 -
+127.0.0.1 - - [20/Dec/2026 17:34:46] "POST /request HTTP/1.1" 400 -
+ok
+test_04_unknown (test_system.SystemTest.test_04_unknown) ... Логин: demo; пароль: test-only-password
+127.0.0.1 - - [20/Dec/2026 17:34:47] "GET /track?code=WRONG HTTP/1.1" 200 -
+ok
+test_05_access (test_system.SystemTest.test_05_access) ... Логин: demo; пароль: test-only-password
+127.0.0.1 - - [20/Dec/2026 17:34:47] "POST /request HTTP/1.1" 201 -
+127.0.0.1 - - [20/Dec/2026 17:34:47] "GET /detail?code=none HTTP/1.1" 303 -
+127.0.0.1 - - [20/Dec/2026 17:34:47] "GET /staff HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:34:47] "POST /change HTTP/1.1" 403 -
+127.0.0.1 - - [20/Dec/2026 17:34:47] "POST /login HTTP/1.1" 403 -
+127.0.0.1 - - [20/Dec/2026 17:34:47] "POST /login HTTP/1.1" 303 -
+127.0.0.1 - - [20/Dec/2026 17:34:47] "GET /staff HTTP/1.1" 200 -
+ok
+test_06_search (test_system.SystemTest.test_06_search) ... Логин: demo; пароль: test-only-password
+127.0.0.1 - - [20/Dec/2026 17:34:48] "POST /request HTTP/1.1" 201 -
+127.0.0.1 - - [20/Dec/2026 17:34:48] "POST /login HTTP/1.1" 303 -
+127.0.0.1 - - [20/Dec/2026 17:34:48] "GET /staff HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:34:48] "GET /staff?q=%D0%98%D0%B2%D0%B0%D0%BD HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:34:48] "GET /staff?q=zzz HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:34:48] "GET /staff?status=3 HTTP/1.1" 200 -
+ok
+test_07_status_logout (test_system.SystemTest.test_07_status_logout) ... Логин: demo; пароль: test-only-password
+127.0.0.1 - - [20/Dec/2026 17:34:48] "POST /request HTTP/1.1" 201 -
+127.0.0.1 - - [20/Dec/2026 17:34:48] "POST /login HTTP/1.1" 303 -
+127.0.0.1 - - [20/Dec/2026 17:34:48] "GET /staff HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:34:48] "POST /change HTTP/1.1" 403 -
+127.0.0.1 - - [20/Dec/2026 17:34:49] "POST /change HTTP/1.1" 303 -
+127.0.0.1 - - [20/Dec/2026 17:34:49] "GET /detail?code=E350B764297847C5 HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:34:49] "GET /track?code=E350B764297847C5 HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:34:49] "POST /logout HTTP/1.1" 303 -
+127.0.0.1 - - [20/Dec/2026 17:34:49] "GET /staff HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:34:49] "GET /staff HTTP/1.1" 200 -
+ok
+test_08_persistence_and_escape (test_system.SystemTest.test_08_persistence_and_escape) ... Логин: demo; пароль: test-only-password
+127.0.0.1 - - [20/Dec/2026 17:34:49] "POST /request HTTP/1.1" 201 -
+127.0.0.1 - - [20/Dec/2026 17:34:49] "POST /login HTTP/1.1" 303 -
+127.0.0.1 - - [20/Dec/2026 17:34:49] "GET /staff HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:34:49] "GET /staff HTTP/1.1" 200 -
+ok
+test_09_literal_search (test_system.SystemTest.test_09_literal_search) ... Логин: demo; пароль: test-only-password
+127.0.0.1 - - [20/Dec/2026 17:34:50] "POST /request HTTP/1.1" 201 -
+127.0.0.1 - - [20/Dec/2026 17:34:50] "POST /login HTTP/1.1" 303 -
+127.0.0.1 - - [20/Dec/2026 17:34:50] "GET /staff HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:34:50] "GET /staff?q=%25 HTTP/1.1" 200 -
+FAIL
+test_10_backup (test_system.SystemTest.test_10_backup) ... Логин: demo; пароль: test-only-password
+127.0.0.1 - - [20/Dec/2026 17:34:50] "POST /request HTTP/1.1" 201 -
+ok
+
+======================================================================
+FAIL: test_09_literal_search (test_system.SystemTest.test_09_literal_search)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/beeebce47d65/solution/project/tests/test_system.py", line 106, in test_09_literal_search
+    self.assertIn("Заявок не найдено",self.call("/staff?q=%25")[1])
+AssertionError: 'Заявок не найдено' not found in '<!doctype html><html lang="ru"><head><meta charset="utf-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1">\n    <title>Список заявок — Ремонт рядом</title><style>\n*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#172d32;font:16px/1.5 Arial,sans-serif}\nheader{background:#fff;border-bottom:1px solid #d5e0e1;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}\nheader a{color:#17665f;text-decoration:none}nav{display:flex;gap:20px;flex-wrap:wrap}.brand{font-size:23px;font-weight:bold}\nmain{max-width:1060px;margin:auto;padding:40px 24px}h1{font-size:36px;line-height:1.15;margin:0 0 16px}h2{font-size:22px}\n.hero,.panel,.card{background:white;border:1px solid #d5e0e1;border-radius:12px;padding:24px}\n.hero{padding:40px;background:#e1f3ef}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:24px}\n.button,button{display:inline-block;background:#17665f;color:white;border:0;border-radius:8px;padding:12px 18px;font:inherit;text-decoration:none;cursor:pointer}\n.button:hover,button:hover{background:#104c46}.button:active,button:active{transform:translateY(1px)}button:disabled{background:#869b9b;cursor:default}\n.secondary{background:#e1f3ef;color:#17665f}.secondary:hover{background:#cee8e2;color:#104c46}\n.ghost{background:transparent;color:#17665f;border:1px solid #17665f}.ghost:hover{background:#e1f3ef;color:#17665f}\nlabel{display:block;font-weight:bold;margin:16px 0 5px}input,select,textarea{width:100%;padding:11px;border:1px solid #98aaaa;border-radius:7px;font:inherit;background:#fff;color:#172d32}\ninput:focus,select:focus,textarea:focus{outline:2px solid #17665f;outline-offset:1px}textarea{min-height:110px}\nform button{margin-top:16px}.form{max-width:650px}.error{background:#fff0ee;color:#a52a21;border:1px solid #d78c81;padding:12px;border-radius:7px}\n.success{background:#e1f3e5;color:#205d34;padding:12px;border-radius:7px}.muted{color:#53696c}.badge{display:inline-block;background:#e1f3ef;padding:4px 10px;border-radius:18px}\ntable{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px;border-bottom:1px solid #d5e0e1;overflow-wrap:anywhere}th{background:#e9efef}.scroll{overflow-x:auto}\n.filters{display:grid;grid-template-columns:2fr 1fr auto;gap:12px;align-items:end}footer{padding:20px;text-align:center;color:#53696c}\n@media(max-width:600px){main{padding:24px 16px}h1{font-size:28px}.hero,.panel,.card{padding:18px}.filters{grid-template-columns:1fr}nav{gap:12px}}\n</style></head>\n    <body><header><a class="brand" href="/">Ремонт рядом</a><nav>\n    <a href="/services">Услуги</a><a href="/request">Заявка</a>\n    <a href="/track">Проверить статус</a><a href="/staff">Кабинет</a></nav></header>\n    <main><h1>Список заявок</h1><section class="panel"><form class="filters"><div><label for="q">Поиск по номеру или имени</label><input id="q" name="q" value="%"></div><div><label for="status">Статус</label><select id="status" name="status"><option value="">Все статусы</option><option value="1" >Новая</option><option value="2" >В работе</option><option value="3" >Готова</option><option value="4" >Закрыта</option></select></div><button>Найти</button></form><div class="scroll"><table><thead><tr><th>Номер</th><th>Клиент</th><th>Услуга</th><th>Статус</th></tr></thead><tbody><tr><td><a href="/detail?code=ABB03C5A99307B8C">ABB03C5A99307B8C</a></td><td>Иван</td><td>Ремонт ноутбука</td><td><span class="badge">Новая</span></td></tr></tbody></table></div><form method="post" action="/logout"><input type="hidden" name="token" value="e3AZpIosb2ImtTwk_77Xm_ujKvm5PVTmYBrASos1-SA"><button class="ghost">Выйти</button></form></section></main><footer>Учебная система сервисного центра</footer></body></html>'
+
+----------------------------------------------------------------------
+Ran 10 tests in 5.988s
+
+FAILED (failures=1)
