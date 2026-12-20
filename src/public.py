@@ -14,6 +14,8 @@ def get(path, data):
                            + ui.btn(f'/request?service={row["id"]}',"Оставить заявку") + " " + ui.btn("/services","Назад","ghost") + "</section>")
     if path == "/request":
         return ui.page("Новая заявка", ui.request_form(db.services(), data))
+    if path == "/receipt":
+        return receipt(data.get("code", ""))
     if path == "/track":
         code = data.get("code", "").strip().upper()
         result = ""
@@ -29,5 +31,11 @@ def submit(data):
     if problem:
         return 400, ui.page("Новая заявка", ui.request_form(db.services(), data, problem))
     code = db.create_request(data["name"].strip(), data["phone"], int(data["service"]), data["description"].strip())
-    return 201, ui.page("Заявка принята", f'<section class="panel"><p class="success">Заявка сохранена.</p><h2>Номер: {code}</h2><p>Сохраните номер, чтобы проверять статус ремонта.</p>'
+    return 303, code
+
+
+def receipt(code):
+    if not db.find(code):
+        return ui.page("Ошибка", ui.error("Заявка не найдена.") + ui.btn("/", "На главную"))
+    return ui.page("Заявка принята", f'<section class="panel"><p class="success">Заявка сохранена.</p><h2>Номер: {code}</h2><p>Сохраните номер, чтобы проверять статус ремонта.</p>'
                         + ui.btn(f"/track?code={code}", "Проверить статус") + " " + ui.btn("/", "На главную", "ghost") + "</section>")
