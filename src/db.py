@@ -52,3 +52,55 @@ def init():
             con.execute("INSERT INTO employee VALUES(1,?,?,?)",
                         ("demo", salt, password_hash(password, salt)))
             print("Логин: demo; пароль:", password, flush=True)
+
+
+def authenticate(login, password):
+    with connection() as con:
+        row = con.execute("SELECT * FROM employee WHERE login=?", (login,)).fetchone()
+        return row["id"] if row and secrets.compare_digest(
+            row["password"], password_hash(password, row["salt"])) else None
+
+
+def services():
+    with connection() as con:
+        return con.execute("SELECT * FROM service ORDER BY id").fetchall()
+
+
+def create_request(name, phone, service, description):
+    # клиент и заявка записываются одной транзакцией
+    code = secrets.token_hex(8).upper()
+    with connection() as con:
+        client = con.execute("INSERT INTO client(name, phone) VALUES(?,?)",
+                             (name, phone)).lastrowid
+        con.execute("""INSERT INTO request(code,client_id,service_id,status_id,description)
+                    VALUES(?,?,?,1,?)""", (code, client, service, description))
+    return code
+
+
+QUERY = """SELECT r.*, c.name, c.phone, s.title AS service, st.title AS status
+           FROM request r JOIN client c ON c.id=r.client_id
+           JOIN service s ON s.id=r.service_id JOIN status st ON st.id=r.status_id"""
+
+
+def find(code):
+    with connection() as con:
+        return con.execute(QUERY + " WHERE r.code=?", (code,)).fetchone()
+
+
+def listing(q="", status=""):
+    with connection() as con:
+        return con.execute(QUERY + """ WHERE (r.code LIKE ? OR c.name LIKE ?)
+                  AND (?='' OR r.status_id=?) ORDER BY r.id DESC""",
+                           ("%"+q+"%", "%"+q+"%", status, status)).fetchall()
+
+
+def change(code, status, employee):
+    with connection() as con:
+        row = con.execute("SELECT id,status_id FROM request WHERE code=?", (code,)).fetchone()
+        if not row:
+            return False
+        if row["status_id"] != status:
+            con.execute("UPDATE request SET status_id=? WHERE id=?", (status,row["id"]))
+            con.execute("INSERT INTO history(request_id,status_id,employee_id) VALUES(?,?,?)",
+                        (row["id"], status, employee))
+        return True
